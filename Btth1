@@ -1,0 +1,78 @@
+CREATE TABLE customers (
+    id INT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    phone VARCHAR(20),
+    address VARCHAR(255),
+    customer_type VARCHAR(20) CHECK (customer_type IN ('Normal', 'VIP'))
+);
+
+CREATE TABLE products (
+    id INT PRIMARY KEY,
+    product_name VARCHAR(100) NOT NULL,
+    category VARCHAR(50),
+    price DECIMAL(10, 2),
+    stock INT
+);
+
+CREATE TABLE orders (
+    id INT PRIMARY KEY,
+    customer_id INT,
+    order_date DATE,
+    status VARCHAR(20) CHECK (status IN ('completed', 'cancelled')),
+    FOREIGN KEY (customer_id) REFERENCES customers(id)
+);
+
+CREATE TABLE order_details (
+    id INT PRIMARY KEY,
+    order_id INT,
+    product_id INT,
+    quantity INT,
+    total_price DECIMAL(10, 2),
+    FOREIGN KEY (order_id) REFERENCES orders(id),
+    FOREIGN KEY (product_id) REFERENCES products(id)
+INSERT INTO customers (id, full_name, phone, address, customer_type) VALUES
+(1, 'Nguyen Van A', '0123456789', 'Hanoi', 'VIP'),
+(2, 'Tran Thi B', '0987654321', 'HCM', 'VIP'),
+(3, 'Le Van C', '0912345678', 'Da Nang', 'Normal'),
+(4, 'Pham Thi D', '0909090909', 'Can Tho', 'Normal'),
+(5, 'Hoang Van E', '0888888888', 'Hai Phong', 'Normal'),
+(6, 'Do Thi F', '0777777777', 'Hue', 'Normal'),
+(7, 'Bui Van G', '0666666666', 'Nha Trang', 'Normal');
+
+INSERT INTO products (id, product_name, category, price, stock) VALUES
+(1, 'Sua tuoi', 'Food', 20000, 50),
+(2, 'Banh mi', 'Food', 15000, 30),
+(3, 'Nuoc ngot', 'Food', 10000, 100),
+(4, 'Xa phong', 'Cosmetic', 45000, 20),
+(5, 'Dau goi', 'Cosmetic', 80000, 0),
+(6, 'Kem danh rang', 'Cosmetic', 35000, 40),
+(7, 'Vo ghi', 'Stationery', 5000, 200),
+(8, 'But bi', 'Stationery', 3000, 500),
+(9, 'Thuoc ke', 'Stationery', 7000, 150),
+(10, 'Tay chi', 'Stationery', 2000, 100);
+
+INSERT INTO orders (id, customer_id, order_date, status) VALUES
+(1, 1, '2026-04-20', 'completed'),
+(2, 2, '2026-04-21', 'completed'),
+(3, 3, '2026-04-22', 'completed'),
+(4, 4, '2026-04-23', 'cancelled'),
+(5, 1, '2026-04-24', 'completed');
+
+INSERT INTO order_details (id, order_id, product_id, quantity, total_price) VALUES
+(1, 1, 1, 2, 40000),
+(2, 1, 2, 1, 15000),
+(3, 1, 3, 3, 30000),
+(4, 2, 4, 1, 45000),
+(5, 2, 6, 1, 35000),
+(6, 3, 7, 10, 50000),
+(7, 3, 8, 5, 15000),
+(8, 4, 1, 1, 20000),
+(9, 4, 9, 2, 14000),
+(10, 5, 10, 5, 10000),
+(11, 5, 1, 1, 20000),
+(12, 5, 4, 1, 45000);
+
+);
+UPDATE products
+SET stock = stock - 5
+WHERE id = 1;
